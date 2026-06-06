@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register & Login Form</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        body { background-color: rgb(248, 126, 195); display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        
+        .content {
+            background: rgba(255, 255, 255, 0.25); 
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            width: 90%;
+            max-width: 400px;
+            border-radius: 20px;
+            padding-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .title { text-align: center; padding: 30px 0 20px; color: #444; font-weight: bold; font-size: 24px; }
+        .input-group { position: relative; margin: 0 20px 15px; }
+        label { display: block; margin-bottom: 5px; color: #444; font-weight: 500; }
+        
+        .user-input {
+            width: 100%;
+            padding: 10px 40px 10px 15px;
+            border: 1px solid rgb(254, 139, 214);
+            border-radius: 10px;
+            outline: none;
+            transition: 0.3s;
+            box-sizing: border-box;
+        }
+
+        .user-input:focus { border: 2px solid #ff88be; box-shadow: 0 0 10px rgba(162, 61, 97, 0.3); }
+
+        .toggle-icon { position: absolute; right: 15px; top: 35px; cursor: pointer; color: rgb(37, 36, 37); }
+
+        input[type="checkbox"] { accent-color: #ff3399; cursor: pointer; width: 18px; height: 18px; vertical-align: middle; }
+
+        .register-btn { 
+            width: 90%; margin: 15px 20px; border: none; 
+            background-color: rgb(245, 62, 138); color: white; 
+            padding: 12px; border-radius: 5px; cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 51, 153, 0.3);
+            transition: 0.3s;
+        }
+
+        .register-btn:hover { background-color: #042525; }
+
+        .register-group { margin: 10px 20px; }
+        .register-group span { color: rgb(245, 62, 138); font-weight: bold; cursor: pointer; }
+        .register-group span:hover { color: #eb2c5f; text-decoration: underline; }
+
+        .footer-text { text-align: center; padding: 10px; }
+        .footer-text span { color: rgb(245, 62, 138); font-weight: bold; cursor: pointer; }
+        .footer-text span:hover { color: #eb2c5f; text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <body>
+
+    <div class="content" id="registerBox">
+        <div class="title">Sign up</div>
+
+        <form id="regForm">
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" class="user-input" required>
+            </div>
+
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" class="user-input" required>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password" class="user-input" required>
+                <i class="fa-solid fa-eye toggle-icon" id="togglePassword"></i>
+            </div>
+
+            <div class="input-group">
+                <label>Password Again</label>
+                <input type="password" id="passwordAgain" class="user-input" required>
+                <i class="fa-solid fa-eye toggle-icon" id="togglePasswordAgain"></i>
+            </div>
+
+            <div class="register-group">
+                <input type="checkbox" required> I agree with <a href="tos.html" style="color: rgb(245, 62, 138); font-weight: bold; text-decoration: none;">term of services</a>
+            </div>
+
+            <button type="submit" class="register-btn">Register</button>
+        </form>
+
+        <div class="footer-text">
+            Already a member? <span id="toLogin">Login</span>
+        </div>
+    </div>
+
+    <div class="content" id="loginBox" style="display: none;">
+        <div class="title">Login</div>
+        
+        <form id="logForm">
+            <div class="input-group">
+                <label>Email or Username</label>
+                <input type="text" class="user-input" required>
+            </div>
+            
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" class="user-input" required>
+                <i class="fa-solid fa-eye toggle-icon" id="toggleLoginPassword"></i>
+            </div>
+            
+            <button type="submit" class="register-btn">Login</button>
+        </form>
+        
+        <div class="footer-text">
+            Not a member? <span id="toRegister">Register Now</span>
+        </div>
+
+
+    <script>
+        // Form အဖွင့်အပိတ် လုပ်ခြင်း
+        const registerBox = document.getElementById('registerBox');
+        const loginBox = document.getElementById('loginBox');
+        const toLoginBtn = document.getElementById('toLogin');
+        const toRegisterBtn = document.getElementById('toRegister');
+
+        toLoginBtn.addEventListener('click', () => {
+            registerBox.style.display = 'none';
+            loginBox.style.display = 'block';
+        });
+
+        toRegisterBtn.addEventListener('click', () => {
+            loginBox.style.display = 'none';
+            registerBox.style.display = 'block';
+        });
+
+        // Password Show/Hide Function (အားလုံးအတွက် တစ်ခါတည်းရေးမယ်)
+        function setupToggle(iconId, inputId) {
+            const icon = document.getElementById(iconId);
+            const input = document.getElementById(inputId);
+            if(icon && input) {
+                icon.addEventListener('click', () => {
+                    const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+                    input.setAttribute('type', type);
+                    icon.classList.toggle('fa-eye-slash');
+                });
+            }
+        }
+
+        setupToggle('togglePassword', 'password');
+        setupToggle('togglePasswordAgain', 'passwordAgain');
+        setupToggle('toggleLoginPassword', 'loginPassword');
+    </script>
+</body>
+</html>
